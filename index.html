@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>Why I Love Annu 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+      }
+      50% {
+        transform: translateY(-10px) rotate(5deg);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes heartBeat {
+      0% { transform: scale(1); }
+      14% { transform: scale(1.3); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.3); }
+      70% { transform: scale(1); }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffcce6, #ccf2ff);
+      margin: 0;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    h1 {
+      color: #ff1493;
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.8rem, 8vw, 3rem);
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+      margin-bottom: 10px;
+      animation: fadeIn 1s ease-out, pulse 3s infinite;
+      text-align: center;
+      padding: 0 10px;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 20px;
+      animation: fadeIn 1.5s ease-out 0.3s both;
+      font-size: clamp(0.9rem, 4vw, 1rem);
+      padding: 0 15px;
+    }
+
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      width: 100%;
+      max-width: 1000px;
+      margin-top: 15px;
+      padding: 0 10px;
+    }
+
+    .card {
+      background: linear-gradient(145deg, #ffffff, #fff5f9);
+      height: clamp(160px, 40vw, 200px);
+      border-radius: 15px;
+      padding: 15px;
+      box-shadow: 0 10px 25px rgba(255, 105, 180, 0.3);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      animation: float 6s ease-in-out infinite;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(5px);
+      transition: all 0.4s ease;
+      z-index: 1;
+    }
+
+    .card:hover::before {
+      backdrop-filter: blur(0);
+      background: rgba(255,255,255,0);
+    }
+
+    .card:nth-child(odd) {
+      animation-delay: 0.3s;
+    }
+
+    .card h3 {
+      color: #ff1493;
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.2rem, 5vw, 1.8rem);
+      margin-bottom: 8px;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card p {
+      color: #555;
+      font-size: clamp(0.8rem, 3.5vw, 1rem);
+      line-height: 1.4;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      margin: 5px 0;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(255, 105, 180, 0.4);
+    }
+
+    .card:hover h3 {
+      transform: scale(1.03);
+    }
+
+    footer {
+      margin-top: 40px;
+      color: #ff69b4;
+      font-size: clamp(0.8rem, 3.5vw, 1rem);
+      animation: fadeIn 2s ease-out;
+      text-align: center;
+      padding: 0 15px;
+    }
+
+    .couple-gif {
+      position: fixed;
+      width: clamp(80px, 20vw, 150px);
+      height: clamp(80px, 20vw, 150px);
+      z-index: -1;
+      opacity: 0.7;
+      animation: float 8s ease-in-out infinite;
+      border-radius: 50%;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .special-animation {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      font-size: clamp(3rem, 15vw, 5rem);
+      color: #ff1493;
+      opacity: 0;
+      z-index: 100;
+      pointer-events: none;
+      transition: all 0.5s ease;
+      animation: heartBeat 1.3s;
+      text-shadow: 0 0 20px rgba(255,20,147,0.5);
+    }
+
+    .special-animation.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .special-animation.hide {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1.5);
+    }
+
+    .floating-hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .heart {
+      position: absolute;
+      opacity: 0;
+      font-size: clamp(15px, 4vw, 20px);
+      animation: float 6s ease-in infinite;
+    }
+
+    .reason-number {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      background: #ff1493;
+      color: white;
+      width: clamp(25px, 6vw, 30px);
+      height: clamp(25px, 6vw, 30px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: clamp(0.8rem, 3vw, 1rem);
+      z-index: 3;
+    }
+
+    /* Music player styles */
+    .music-player {
+      position: fixed;
+      bottom: 15px;
+      right: 15px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 50px;
+      padding: 8px 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 100;
+      transition: all 0.3s ease;
+      max-width: 90%;
+    }
+
+    .music-player:hover {
+      background: rgba(255, 255, 255, 1);
+      transform: scale(1.03);
+    }
+
+    .music-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .play-btn {
+      background: #ff1493;
+      color: white;
+      border: none;
+      width: clamp(35px, 8vw, 40px);
+      height: clamp(35px, 8vw, 40px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: clamp(0.9rem, 4vw, 1rem);
+    }
+
+    .play-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 8px rgba(255, 20, 147, 0.5);
+    }
+
+    .volume-control {
+      width: clamp(80px, 20vw, 100px);
+    }
+
+    .song-title {
+      font-size: clamp(0.7rem, 3vw, 0.9rem);
+      color: #555;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: clamp(100px, 25vw, 150px);
+    }
+
+    /* Surprise button styles */
+    .surprise-btn {
+      position: fixed;
+      bottom: clamp(70px, 18vw, 80px);
+      right: 15px;
+      background: #ff1493;
+      color: white;
+      border: none;
+      padding: clamp(8px, 3vw, 12px) clamp(12px, 4vw, 20px);
+      border-radius: 50px;
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1rem, 4vw, 1.2rem);
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(255, 20, 147, 0.3);
+      transition: all 0.3s ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+
+    .surprise-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4);
+    }
+
+    /* Surprise card overlay */
+    .surprise-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.5s ease;
+      padding: 15px;
+    }
+
+    .surprise-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .surprise-card {
+      background: white;
+      max-width: 500px;
+      width: 100%;
+      padding: clamp(20px, 5vw, 30px);
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+      transform: scale(0.9);
+      transition: all 0.5s ease;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .surprise-overlay.active .surprise-card {
+      transform: scale(1);
+    }
+
+    .surprise-card h2 {
+      color: #ff1493;
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.5rem, 6vw, 2rem);
+      margin-bottom: 15px;
+    }
+
+    .surprise-card p {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1rem, 4vw, 1.3rem);
+      line-height: 1.6;
+      color: #555;
+      margin: 0;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: none;
+      border: none;
+      font-size: clamp(1.2rem, 5vw, 1.5rem);
+      cursor: pointer;
+      color: #888;
+      transition: all 0.3s ease;
+      padding: 5px;
+    }
+
+    .close-btn:hover {
+      color: #ff1493;
+      transform: rotate(90deg);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 600px) {
+      .card-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .couple-gif {
+        display: none; /* Hide GIFs on very small screens */
+      }
+      
+      .music-player {
+        flex-direction: column;
+        align-items: flex-end;
+        padding: 8px;
+      }
+      
+      .song-title {
+        display: none; /* Hide song title on small screens */
+      }
+    }
+
+    @media (max-width: 400px) {
+      h1 {
+        font-size: 1.5rem;
+      }
+      
+      .card h3 {
+        font-size: 1.2rem;
+      }
+      
+      .surprise-btn {
+        font-size: 0.9rem;
+        padding: 6px 12px;
+      }
+    }
+
+    /* Touch device adjustments */
+    @media (hover: none) {
+      .card:hover {
+        transform: none;
+        box-shadow: 0 10px 25px rgba(255, 105, 180, 0.3);
+      }
+      
+      .card:hover h3 {
+        transform: none;
+      }
+      
+      .card:active {
+        transform: translateY(-5px) !important;
+        box-shadow: 0 12px 30px rgba(255, 105, 180, 0.4) !important;
+      }
+      
+      .card:active h3 {
+        transform: scale(1.03) !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Why I Love You, Annu 💕</h1>
+  <div class="intro">
+    <p>Please see the card, these are the feelings from my heart...</p>
+  </div>
+  
+  <div class="card-container" id="cardContainer">
+    <!-- Cards will appear here -->
+  </div>
+
+  <!-- Couple GIFs floating in background -->
+  <img src="couple-couple-hug.gif" class="couple-gif" style="top:10%; left:5%;">
+  <img src="couple-dancing-romantic-dance.gif" class="couple-gif" style="top:20%; right:8%;">
+  <img src="i-love-you-darling.gif" class="couple-gif" style="bottom:15%; left:10%;">
+  <img src="love-cuddle.gif" class="couple-gif" style="bottom:25%; right:5%;">
+
+  <div class="floating-hearts" id="floatingHearts"></div>
+  <div class="special-animation" id="specialAnimation">❤️</div>
+
+  <!-- Surprise Button -->
+  <button class="surprise-btn" id="surpriseBtn">Surprise for Annu!</button>
+
+  <!-- Surprise Card Overlay -->
+  <div class="surprise-overlay" id="surpriseOverlay">
+    <div class="surprise-card">
+      <button class="close-btn" id="closeBtn">×</button>
+      <h2>For My Dearest Annu</h2>
+      <p>
+        Bas ek gym mein mulaqat hui thi,<br>
+        Dil ke ek kone mein baat hui thi.<br>
+        Na jaane kab aankhon se dil tak raasta bana,<br>
+        Woh ajnabi dheere dheere sab kuch ban gaya.<br><br>
+        
+        Roz dekhna, baatein karna aadat si ho gayi,<br>
+        Teri muskurahat mere jeene ki wajah ban gayi.<br>
+        Annu, tu pehle ek lamha thi, ab zindagi ban gayi,<br>
+        Tere bina ek pal bhi sochu, ab himmat nahi hoti bhai.<br><br>
+        
+        Tujh mein basa hai mera har ek pal ka sukoon,<br>
+        Mujhse juda ho jaaye tu? Sochu bhi toh kaise jiyu?<br>
+        Teri har baat mein pyaar hai, har nazar mein khumaar,<br>
+        Mere dil ki duniya tu hi hai, tu hi hai meri sanson ka izhaar. 💖
+      </p>
+    </div>
+  </div>
+
+  <!-- Music Player -->
+  <div class="music-player">
+    <div class="song-title">A Thousand Years - Christina Perri</div>
+    <div class="music-controls">
+      <button class="play-btn" id="playBtn">▶</button>
+      <input type="range" min="0" max="1" step="0.01" value="0.7" class="volume-control" id="volumeControl">
+    </div>
+  </div>
+
+  <!-- Audio Element (hidden) -->
+  <audio id="bgMusic" autoplay loop>
+    <source src="TUJHE SOCHTA HU ME SHAAMO SHUBHA __ SANG HU TERE SONG __ FULL SCREEN WHATSAPP STATUS VIDEO-yt.savetube.me.mp3" type="audio/mpeg">
+    <!-- Note: Replace with your actual music file -->
+  </audio>
+
+  <footer>
+    Made with all my love ❤️
+  </footer>
+
+  <script>
+    const reasons = [
+      "You make my heart smile every single day.",
+      "Your laugh is my favorite sound in the world.",
+      "You are my peace in the chaos of life.",
+      "You support me like no one else ever has.",
+      "You make everything better just by being there.",
+      "You're beautiful inside and out, always.",
+      "Every moment with you feels precious and magical.",
+      "You understand me in ways no one ever has.",
+      "With you, love feels easy, pure, and forever.",
+      "You are the reason I believe in magic again."
+    ];
+
+    const romanticEmojis = ["💖", "🌹", "✨", "🌸", "💫", "🥰", "😘", "💞", "💓", "💌"];
+
+    const container = document.getElementById('cardContainer');
+    const floatingHearts = document.getElementById('floatingHearts');
+    const specialAnimation = document.getElementById('specialAnimation');
+    const surpriseBtn = document.getElementById('surpriseBtn');
+    const surpriseOverlay = document.getElementById('surpriseOverlay');
+    const closeBtn = document.getElementById('closeBtn');
+    let firstCardHovered = false;
+
+    // Music player elements
+    const bgMusic = document.getElementById('bgMusic');
+    const playBtn = document.getElementById('playBtn');
+    const volumeControl = document.getElementById('volumeControl');
+
+    // Music player functionality
+    playBtn.addEventListener('click', () => {
+      if (bgMusic.paused) {
+        bgMusic.play();
+        playBtn.textContent = '❚❚';
+      } else {
+        bgMusic.pause();
+        playBtn.textContent = '▶';
+      }
+    });
+
+    volumeControl.addEventListener('input', () => {
+      bgMusic.volume = volumeControl.value;
+    });
+
+    // Start with music playing and volume set
+    bgMusic.volume = volumeControl.value;
+    bgMusic.play().catch(e => {
+      console.log("Autoplay prevented - please interact with page first");
+      playBtn.textContent = '▶'; // Change button to play if autoplay fails
+    });
+
+    // Surprise button functionality
+    surpriseBtn.addEventListener('click', () => {
+      surpriseOverlay.classList.add('active');
+    });
+
+    closeBtn.addEventListener('click', () => {
+      surpriseOverlay.classList.remove('active');
+    });
+
+    // Close overlay when clicking outside
+    surpriseOverlay.addEventListener('click', (e) => {
+      if (e.target === surpriseOverlay) {
+        surpriseOverlay.classList.remove('active');
+      }
+    });
+
+    // Create floating hearts
+    function createHearts() {
+      const heartCount = window.innerWidth < 600 ? 15 : 30;
+      for (let i = 0; i < heartCount; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.top = Math.random() * 100 + 'vh';
+        heart.style.fontSize = (Math.random() * 15 + 8) + 'px';
+        heart.style.animationDuration = (Math.random() * 6 + 3) + 's';
+        heart.style.animationDelay = Math.random() * 5 + 's';
+        heart.style.color = `hsl(${Math.random() * 60 + 330}, 100%, 70%)`;
+        floatingHearts.appendChild(heart);
+      }
+    }
+
+    // Create cards with staggered animations
+    reasons.forEach((reason, index) => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.style.animationDelay = `${index * 0.15}s`;
+      
+      const reasonNumber = document.createElement('div');
+      reasonNumber.className = 'reason-number';
+      reasonNumber.textContent = index + 1;
+      
+      const cardContent = document.createElement('div');
+      cardContent.innerHTML = `
+        <h3>Reason #${index + 1}</h3>
+        <p>${reason}</p>
+        <div style="text-align:center;font-size:1.5em;">${romanticEmojis[index]}</div>
+      `;
+      
+      card.appendChild(reasonNumber);
+      card.appendChild(cardContent);
+      
+      // Use both mouseenter and touchstart for mobile compatibility
+      card.addEventListener('mouseenter', handleCardInteraction);
+      card.addEventListener('touchstart', handleCardInteraction, {passive: true});
+      
+      function handleCardInteraction() {
+        // Special animation for first card
+        if (index === 0 && !firstCardHovered) {
+          firstCardHovered = true;
+          
+          // Show the special animation
+          specialAnimation.classList.add('show');
+          
+          // Hide after 2 seconds
+          setTimeout(() => {
+            specialAnimation.classList.remove('show');
+            specialAnimation.classList.add('hide');
+            
+            // Reset after animation completes
+            setTimeout(() => {
+              specialAnimation.classList.remove('hide');
+            }, 500);
+          }, 2000);
+        }
+      }
+      
+      container.appendChild(card);
+    });
+
+    // Initialize
+    createHearts();
+    
+    // Make the title pulse occasionally
+    setInterval(() => {
+      document.querySelector('h1').style.animation = 'pulse 1.5s ease-in-out, heartBeat 1.3s';
+      setTimeout(() => {
+        document.querySelector('h1').style.animation = 'pulse 3s infinite';
+      }, 1500);
+    }, 8000);
+
+    // Handle window resize
+    window.addEventListener('resize', () => {
+      // Recreate hearts on resize for better mobile adaptation
+      floatingHearts.innerHTML = '';
+      createHearts();
+    });
+  </script>
+</body>
+</html>
